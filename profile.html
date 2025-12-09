@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Geetika Ahuja // Pixel Portfolio</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+  <!-- Pixel-style fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Space+Grotesk:wght@400;600&display=swap"
+    rel="stylesheet"
+  >
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #020617;
+      --panel: #020617;
+      --accent-blue: #22d3ee;
+      --accent-pink: #fb7185;
+      --accent-yellow: #facc15;
+      --text-main: #e5e7eb;
+      --text-soft: #9ca3af;
+    }
+
+    body {
+      min-height: 100vh;
+      background:
+        radial-gradient(circle at top, rgba(56,189,248,0.18), transparent 55%),
+        radial-gradient(circle at bottom, rgba(248,113,113,0.15), #020617 70%);
+      color: var(--text-main);
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Pixel grid background */
+    .grid-bg {
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(15,23,42,0.6) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(15,23,42,0.6) 1px, transparent 1px);
+      background-size: 10px 10px;
+      pointer-events: none;
+      opacity: 0.5;
+      z-index: 1;
+    }
+
+    /* Noise */
+    .noise {
+      position: fixed;
+      inset: 0;
+      background-image: url("https://grainy-gradients.vercel.app/noise.svg");
+      mix-blend-mode: soft-light;
+      opacity: 0.07;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .wrapper {
+      position: relative;
+      z-index: 3;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 2.2rem 1.2rem 3rem;
+    }
+
+    /* ---------- PIXEL CARD ---------- */
+    .pixel-card {
+      background: var(--panel);
+      border: 2px solid #111827;
+      box-shadow:
+        0 0 0 2px #0b1120,
+        0 0 0 4px #020617,
+        0 0 0 6px var(--accent-blue);
+      padding: 1rem;
+      position: relative;
+    }
+
+    .pixel-card::before,
+    .pixel-card::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--accent-pink);
+    }
+
+    .pixel-card::before {
+      top: -4px;
+      left: -4px;
+    }
+
+    .pixel-card::after {
+      bottom: -4px;
+      right: -4px;
+    }
+
+    /* ---------- HEADER ---------- */
+    header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.2rem;
+      gap: 1rem;
+    }
+
+    .logo {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--accent-blue);
+      text-shadow:
+        2px 0 var(--accent-pink),
+        -2px 0 #0ea5e9;
+    }
+
+    .status-pill {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      padding: 0.5rem 0.9rem;
+      border: 2px solid var(--accent-yellow);
+      background: #0f172a;
+      display: inline-flex;
+      gap: 0.4rem;
+      align-items: center;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      background: #22c55e;
+      box-shadow: 0 0 10px #22c55e;
+    }
+
+    /* ---------- LAYOUT ---------- */
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 2.2fr) minmax(0, 1.6fr);
+      gap: 1.8rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 820px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* ---------- LEFT: ABOUT ---------- */
+    .tagline {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.55rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      margin-bottom: 0.9rem;
+    }
+
+    .name-title {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 1rem;
+      line-height: 1.8;
+      text-transform: uppercase;
+    }
+
+    .name-title span {
+      display: block;
+    }
+
+    .pixel-highlight {
+      background: #0f172a;
+      padding: 0.35rem 0.6rem;
+      box-shadow:
+        0 0 0 3px #020617,
+        0 0 0 5px var(--accent-blue);
+      display: inline-block;
+      margin-top: 0.3rem;
+    }
+
+    .subtitle {
+      margin-top: 1.1rem;
+      font-size: 0.95rem;
+      color: #cbd5f5;
+      max-width: 480px;
+      line-height: 1.6;
+    }
+
+    .subtitle strong {
+      color: var(--accent-blue);
+      font-weight: 600;
+    }
+
+    .meta {
+      margin-top: 1.3rem;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .meta span {
+      display: block;
+    }
+
+    .pixel-buttons {
+      margin-top: 1.7rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      padding: 0.7rem 1.3rem;
+      border: 2px solid var(--accent-blue);
+      background: #020617;
+      color: var(--text-main);
+      cursor: pointer;
+      position: relative;
+      box-shadow:
+        0 0 0 3px #020617,
+        0 0 0 4px var(--accent-blue);
+      transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    }
+
+    .btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow:
+        3px 3px 0 #020617,
+        5px 5px 0 var(--accent-blue);
+    }
+
+    .btn-secondary {
+      border-color: var(--accent-pink);
+      box-shadow:
+        0 0 0 3px #020617,
+        0 0 0 4px var(--accent-pink);
+    }
+
+    /* ---------- RIGHT: PROFILE CONSOLE ---------- */
+    .console-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.55rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+      margin-bottom: 0.7rem;
+    }
+
+    .tiny-dots {
+      display: flex;
+      gap: 0.25rem;
+    }
+
+    .tiny-dot {
+      width: 8px;
+      height: 8px;
+      background: #0f172a;
+      border: 2px solid #1e293b;
+      box-shadow: inset 0 0 0 2px #020617;
+    }
+
+    .tiny-dot:nth-child(1) { border-color: var(--accent-pink); }
+    .tiny-dot:nth-child(2) { border-color: var(--accent-blue); }
+    .tiny-dot:nth-child(3) { border-color: var(--accent-yellow); }
+
+    .console-body {
+      border-top: 2px solid #1f2937;
+      padding-top: 0.8rem;
+      font-size: 0.78rem;
+      color: #cbd5f5;
+    }
+
+    .console-title {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent-yellow);
+      margin-bottom: 0.6rem;
+    }
+
+    .console-code {
+      font-family: "Space Grotesk", monospace;
+      font-size: 0.78rem;
+      background: #020617;
+      border: 1px solid #1f2937;
+      padding: 0.8rem;
+      line-height: 1.45;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .scanline {
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 40px;
+      background: linear-gradient(
+        to bottom,
+        transparent,
+        rgba(148,163,184,0.25),
+        transparent
+      );
+      opacity: 0.3;
+      animation: scan 4s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes scan {
+      0% { transform: translateY(-100%); }
+      100% { transform: translateY(200%); }
+    }
+
+    .console-line { display: block; white-space: pre-wrap; }
+    .console-label { color: var(--accent-blue); }
+    .console-value { color: var(--accent-pink); }
+
+    .skills-grid {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.6rem;
+      font-size: 0.75rem;
+    }
+
+    .skill-chip {
+      border: 2px solid #1f2937;
+      background: #020617;
+      padding: 0.35rem 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      font-family: "Press Start 2P", system-ui, sans-serif;
+    }
+
+    .skill-label {
+      color: var(--text-soft);
+      font-size: 0.5rem;
+    }
+
+    .skill-value {
+      margin-top: 0.2rem;
+    }
+
+    /* ---------- SECTIONS ---------- */
+    .section-heading {
+      margin-top: 2.8rem;
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .projects {
+      margin-top: 1.2rem;
+      display: grid;
+      gap: 0.9rem;
+    }
+
+    .project-card {
+      padding: 0.9rem;
+      border: 2px solid #1f2937;
+      background: #020617;
+      box-shadow:
+        0 0 0 2px #020617,
+        0 0 0 4px #0b1120;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .project-main { flex: 1; font-size: 0.83rem; }
+
+    .project-name {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.6rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.35rem;
+      color: var(--accent-blue);
+    }
+
+    .project-desc {
+      color: #cbd5f5;
+      line-height: 1.5;
+    }
+
+    .project-tag {
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent-yellow);
+      white-space: nowrap;
+      margin-top: 0.3rem;
+    }
+
+    /* ---------- ANIMATION SECTION ---------- */
+    .animation-grid {
+      margin-top: 1.2rem;
+      display: grid;
+      gap: 1rem;
+    }
+
+    .animation-item {
+      flex-direction: row;
+      align-items: center;
+    }
+
+    .animation-preview {
+      width: 120px;
+      height: 120px;
+      min-width: 120px;
+      border: 2px solid #1f2937;
+      background: #020617;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 0 0 2px #020617,
+        0 0 0 4px #0b1120;
+      image-rendering: pixelated;
+      overflow: hidden;
+    }
+
+    .animation-preview img,
+    .animation-preview video {
+      max-width: 100%;
+      max-height: 100%;
+      image-rendering: pixelated;
+      display: block;
+    }
+
+    /* tiny 2D pixel heart */
+    .pixel-heart {
+      position: relative;
+      width: 18px;
+      height: 18px;
+      background: #fb7185;
+      transform: rotate(-45deg) scale(2);
+      animation: heartbeat 0.9s infinite steps(2, end);
+    }
+
+    .pixel-heart::before,
+    .pixel-heart::after {
+      content: "";
+      position: absolute;
+      width: 18px;
+      height: 18px;
+      background: #fb7185;
+    }
+
+    .pixel-heart::before { top: -9px; left: 0; }
+    .pixel-heart::after { left: 9px; top: 0; }
+
+    @keyframes heartbeat {
+      0% { transform: rotate(-45deg) scale(2); }
+      30% { transform: rotate(-45deg) scale(2.4); }
+      60% { transform: rotate(-45deg) scale(2); }
+      80% { transform: rotate(-45deg) scale(2.3); }
+      100% { transform: rotate(-45deg) scale(2); }
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      margin-top: 3rem;
+      font-family: "Press Start 2P", system-ui, sans-serif;
+      font-size: 0.5rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+    }
+
+    /* ---------- PIXEL CURSOR ---------- */
+    .cursor {
+      position: fixed;
+      width: 14px;
+      height: 14px;
+      background: var(--accent-blue);
+      box-shadow:
+        0 0 0 3px #020617,
+        0 0 18px rgba(34,211,238,0.9);
+      image-rendering: pixelated;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      z-index: 999;
+      mix-blend-mode: screen;
+    }
+
+    @media (max-width: 640px) {
+      .cursor { display: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="grid-bg"></div>
+  <div class="noise"></div>
+  <div class="cursor"></div>
+
+  <div class="wrapper">
+    <header>
+      <div class="logo">GEETIKA AHUJA // PORTFOLIO</div>
+      <div class="status-pill">
+        <div class="status-dot"></div>
+        ACTIVE PROFILE
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section class="hero">
+        <!-- LEFT: ABOUT -->
+        <div>
+          <p class="tagline">BBA (FINANCE) • BUSINESS & DATA INTEREST</p>
+
+          <h1 class="name-title">
+            <span>HI, I'M</span>
+            <span class="pixel-highlight">GEETIKA AHUJA</span>
+          </h1>
+
+          <p class="subtitle">
+            I am a <strong>Bachelor of Business Administration (Finance)</strong>
+            student building a strong base in business, finance and quantitative skills.
+            I am interested in roles that combine <strong>analysis, structure and clear communication</strong>.
+          </p>
+
+          <div class="meta">
+            <span>• Academic focus: finance fundamentals, accounting, economics and costing.</span>
+            <span>• Skill development: Excel, basic data analysis, presentations and introductory UI/UX.</span>
+            <span>• Goal: prepare for future corporate roles and competitive exams with a solid foundation.</span>
+          </div>
+
+          <div class="pixel-buttons">
+            <button class="btn" onclick="scrollToSection('focus')">View Academic Focus</button>
+            <button class="btn btn-secondary" onclick="scrollToSection('animations')">
+              2D Animation (Hobby)
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: PROFILE CONSOLE -->
+        <aside class="pixel-card">
+          <div class="console-header">
+            <span>PROFILE.LOG</span>
+            <div class="tiny-dots">
+              <div class="tiny-dot"></div>
+              <div class="tiny-dot"></div>
+              <div class="tiny-dot"></div>
+            </div>
+          </div>
+
+          <div class="console-body">
+            <p class="console-title">Profile Summary: Geetika Ahuja</p>
+
+            <div class="console-code">
+              <div class="scanline"></div>
+              <span class="console-line">
+<span class="console-label">full_name</span>: <span class="console-value">"Geetika Ahuja"</span>
+              </span>
+              <span class="console-line">
+<span class="console-label">programme</span>: <span class="console-value">"BBA (Finance)"</span>
+              </span>
+              <span class="console-line">
+<span class="console-label">interest_areas</span>: <span class="console-value">"business, finance, data, UI/UX basics"</span>
+              </span>
+              <span class="console-line">
+<span class="console-label">current_focus</span>: <span class="console-value">"concept clarity & practical skills"</span>
+              </span>
+              <span class="console-line">
+<span class="console-label">hobby</span>: <span class="console-value">"2D animation and visual design (used occasionally in work)"</span>
+              </span>
+            </div>
+
+            <div class="skills-grid">
+              <div class="skill-chip">
+                <span class="skill-label">academics</span>
+                <span class="skill-value">Business & finance fundamentals</span>
+              </div>
+              <div class="skill-chip">
+                <span class="skill-label">tools</span>
+                <span class="skill-value">Excel • basic formulas • PPT</span>
+              </div>
+              <div class="skill-chip">
+                <span class="skill-label">tech</span>
+                <span class="skill-value">HTML • CSS • basic JS</span>
+              </div>
+              <div class="skill-chip">
+                <span class="skill-label">extras</span>
+                <span class="skill-value">Visual communication</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <!-- ACADEMIC FOCUS -->
+      <section id="focus">
+        <h2 class="section-heading">ACADEMIC FOCUS & SKILLS</h2>
+        <div class="projects">
+          <article class="project-card">
+            <div class="project-main">
+              <h3 class="project-name">01 // Business & Finance Fundamentals</h3>
+              <p class="project-desc">
+                Strengthening understanding of core subjects such as financial accounting,
+                economics, costing and basic finance. Focus on interpreting numbers and
+                concepts in a business context.
+              </p>
+            </div>
+            <p class="project-tag">ACADEMICS</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-main">
+              <h3 class="project-name">02 // Data & Tools Practice</h3>
+              <p class="project-desc">
+                Using Excel/Google Sheets for formulas, summaries and simple analysis.
+                Learning how to organise data and present it clearly for decision-making.
+              </p>
+            </div>
+            <p class="project-tag">TOOLS</p>
+          </article>
+
+          <article class="project-card">
+            <div class="project-main">
+              <h3 class="project-name">03 // Communication & Presentations</h3>
+              <p class="project-desc">
+                Creating structured slides and reports that explain business topics in a
+                clear, professional way. Combining content and design for better impact.
+              </p>
+            </div>
+            <p class="project-tag">COMMUNICATION</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2D ANIMATION HOBBY -->
+      <section id="animations">
+        <h2 class="section-heading">2D ANIMATION – CREATIVE HOBBY</h2>
+        <div class="projects animation-grid">
+          <article class="project-card animation-item">
+            <div class="animation-preview">
+              <!-- Replace with your GIF when ready -->
+              <!-- <img src="study-loop.gif" alt="Study routine animation"> -->
+              <div class="pixel-heart"></div>
+            </div>
+            <div class="project-main">
+              <h3 class="project-name">01 // Study Routine Loop</h3>
+              <p class="project-desc">
+                Simple 2D loop representing a study or revision session. Can be used
+                in digital content or personal dashboards as a visual element.
+              </p>
+              <p class="project-tag">HOBBY</p>
+            </div>
+          </article>
+
+          <article class="project-card animation-item">
+            <div class="animation-preview">
+              <!-- <video src="progress-bar.mp4" autoplay loop muted></video> -->
+            </div>
+            <div class="project-main">
+              <h3 class="project-name">02 // Progress Bar Concept</h3>
+              <p class="project-desc">
+                A small animated progress bar symbolising consistent growth in skills
+                and academics over time.
+              </p>
+              <p class="project-tag">VISUAL IDEA</p>
+            </div>
+          </article>
+
+          <article class="project-card animation-item">
+            <div class="animation-preview">
+              <!-- <img src="icons.gif" alt="Animated icons"> -->
+            </div>
+            <div class="project-main">
+              <h3 class="project-name">03 // Animated Icons</h3>
+              <p class="project-desc">
+                Minimal animated icons such as books, graphs or checkmarks that can
+                support presentations without distracting from the main content.
+              </p>
+              <p class="project-tag">ICONS</p>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span>© 2025 • Portfolio – Geetika Ahuja</span>
+      <span>Focused on academics, skills & steady growth.</span>
+    </footer>
+  </div>
+
+  <!-- JS: CURSOR + SCROLL -->
+  <script>
+    const cursor = document.querySelector(".cursor");
+
+    window.addEventListener("mousemove", function (event) {
+      if (!cursor) return;
+      cursor.style.left = event.clientX + "px";
+      cursor.style.top = event.clientY + "px";
+    });
+
+    function scrollToSection(id) {
+      const section = document.getElementById(id);
+      if (section) {
+        section.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  </script>
+
+</body>
+</html>
+
+
